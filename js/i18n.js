@@ -72,12 +72,11 @@
   }
 
   async function init() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const browserLang = navigator.language?.slice(0, 2);
-    const lang =
-      SUPPORTED_LANGS.includes(saved) ? saved
-        : SUPPORTED_LANGS.includes(browserLang) ? browserLang
-          : DEFAULT_LANG;
+    // LAND-04: English (en_US) by default, as required by the course statement.
+    // Only an explicit choice made with the EN/ES selector overrides it.
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch { saved = null; }
+    const lang = SUPPORTED_LANGS.includes(saved) ? saved : DEFAULT_LANG;
 
     await switchLang(lang);
 
